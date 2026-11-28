@@ -1,7 +1,13 @@
-{
-  flake.modules.nixos.plymouth = {
+{moduleWithSystem, ...}: {
+  flake-file.inputs.plymouth-themes.url = "github:DanielTallon/nix-packages";
+
+  flake.modules.nixos.plymouth = moduleWithSystem({inputs', ...}: {...}: {
     boot = {
-      plymouth.enable = true;
+      plymouth = {
+        enable = true;
+	theme = "nixos-chase";
+	themePackages = [inputs'.plymouth-themes.packages.plymouth-nixos-chase];
+      };
 
       consoleLogLevel = 0;
       kernelParams = [
@@ -17,5 +23,5 @@
       systemd-udev-settle.enable = false;
       NetworkManager-wait-online.enable = false;
     };
-  };
+  });
 }
