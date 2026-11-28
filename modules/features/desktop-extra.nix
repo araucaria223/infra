@@ -10,7 +10,7 @@
 
   flake.modules.nixos.desktop-extra = moduleWithSystem ({self', ...}: {pkgs, ...}: {
     imports = [
-      self.modules.nixos.spotify
+      #self.modules.nixos.spotify
       self.modules.nixos.prismlauncher
       self.modules.nixos.steam
       self.modules.nixos.searxng
