@@ -3,6 +3,7 @@
     boot.loader.limine = {
       enable = true;
       secureBoot.enable = true;
+      maxGenerations = 15;
 
       style = with self.theme.paletteNoHash; {
         graphicalTerminal = {
