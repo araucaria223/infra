@@ -33,7 +33,7 @@
           on_surface_variant = base04;
           surface_container = base01;
           on_surface_container = base04; # if you need the on_* variant
-          outline_variant = base03;       # renamed from outline
+          outline_variant = base03; # renamed from outline
 
           # Shadow / interaction
           shadow = base00;
@@ -50,25 +50,25 @@
             selection_fg = base05;
 
             normal = [
-              base00  # black
-              base08  # red
-              base0B  # green
-              base0A  # yellow
-              base0D  # blue
-              base0E  # magenta
-              base0C  # cyan
-              base05  # white
+              base00 # black
+              base08 # red
+              base0B # green
+              base0A # yellow
+              base0D # blue
+              base0E # magenta
+              base0C # cyan
+              base05 # white
             ];
 
             bright = [
-              base03  # bright black
-              base09  # bright red
-              base01  # bright green
-              base02  # bright yellow
-              base04  # bright blue
-              base06  # bright magenta
-              base0F  # bright cyan
-              base07  # bright white
+              base03 # bright black
+              base09 # bright red
+              base01 # bright green
+              base02 # bright yellow
+              base04 # bright blue
+              base06 # bright magenta
+              base0F # bright cyan
+              base07 # bright white
             ];
           };
         };
