@@ -44,7 +44,7 @@
           position = "command";
         };
 
-	rebuild = "sudo nixos-rebuild switch -f ~/Projects/infra/default.nix -A nixosConfigurations.lookfar";
+        rebuild = "sudo nixos-rebuild switch -f ~/Projects/infra/default.nix -A nixosConfigurations.lookfar";
 
         find-extension = {
           word = "ext";

@@ -23,11 +23,10 @@
     settings = {
       global.excludes = [".tack/*"];
       formatter = {
-
-      alejandra.priority = 2;
-      nixf-diagnose.priority = 1;
-      deadnix.priority = 0;
+        alejandra.priority = 2;
+        nixf-diagnose.priority = 1;
+        deadnix.priority = 0;
+      };
     };
-  };
   };
 }

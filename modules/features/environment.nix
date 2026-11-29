@@ -1,7 +1,6 @@
 {
   self,
   inputs,
-  lib,
   ...
 }: {
   flake.modules.nixos.environment = {pkgs, ...}: {
@@ -26,7 +25,7 @@
 
       settings = {
         nix-path = ["nixpkgs=${inputs.nixpkgs}"];
-	experimental-features = ["nix-command"];
+        experimental-features = ["nix-command"];
       };
     };
 
