@@ -1,0 +1,31 @@
+name: update-pins
+on:
+  schedule: [{cron: "0 4 * * 1"}]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: nixbuild/nix-quick-install-action@v30
+      - name: Update pins
+        run: nix-shell --run 'tack update'      # NOT freeze
+        env:
+          GITHUB_TOKEN: ${{ github.token }}     # avoids API rate limits, if tack reads it
+      - uses: peter-evans/create-pull-request@v7
+        id: pr
+        with:
+          branch: update-pins
+          title: "chore: update tack pins"
+          commit-message: "chore: update tack pins"
+      - if: steps.pr.outputs.pull-request-operation != 'none'
+        run: gh workflow run ci.yml --ref update-pins
+        env:
+          GH_TOKEN: ${{ github.token }}
+
