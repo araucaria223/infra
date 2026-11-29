@@ -15,10 +15,23 @@ jobs:
       - uses: actions/checkout@v6
       - uses: nixbuild/nix-quick-install-action@v35
         with:
-          nix_conf: experimental-features = nix-command   # + fetch-tree if needed
+          nix_conf: |
+            experimental-features = nix-command   # + fetch-tree if needed
+            extra-substituters = https://cache.lantian.pub/lantian
+            extra-trusted-public-keys = lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ=
       - uses: nixbuild/nixbuild-action@v27
         with:
           nixbuild_token: ${{ secrets.NIXBUILD_TOKEN }}
+
+      - name: Seed CachyOS kernel into nixbuild
+        run: |
+          mapfile -t paths < <(nix-instantiate --eval --strict --json -E '
+            let k = (import ./default.nix).nixosConfigurations.lookfar.config.boot.kernelPackages.kernel;
+            in map (o: k.${o}.outPath) k.outputs' | jq -r '.[]')
+          nix copy --from https://cache.lantian.pub/lantian \
+                   --to ssh-ng://eu.nixbuild.net "${paths[@]}" \
+            || echo "::warning::kernel not seeded; nixbuild will compile it"
+
       - name: Build all checks on nixbuild.net
         run: |
           mapfile -t attrs < <(nix-instantiate --eval --strict --json \
