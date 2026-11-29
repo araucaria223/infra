@@ -28,9 +28,14 @@ jobs:
           mapfile -t paths < <(nix-instantiate --eval --strict --json -E '
             let k = (import ./default.nix).nixosConfigurations.lookfar.config.boot.kernelPackages.kernel;
             in map (o: k.${o}.outPath) k.outputs' | jq -r '.[]')
-          nix copy --from https://cache.lantian.pub/lantian \
-                   --to ssh-ng://eu.nixbuild.net "${paths[@]}" \
-            || echo "::warning::kernel not seeded; nixbuild will compile it"
+          {
+            # Realising output paths only substitutes, never builds:
+            # the kernel comes from lantian, its deps from cache.nixos.org
+            nix-store --realise "${paths[@]}" > /dev/null &&
+            # nixbuild substitutes what it can (bash, glibc...) and receives only the rest
+            nix copy --substitute-on-destination \
+                     --to ssh-ng://eu.nixbuild.net "${paths[@]}"
+          } || echo "::warning::kernel not seeded; nixbuild will compile it"
 
       - name: Build all checks on nixbuild.net
         run: |
