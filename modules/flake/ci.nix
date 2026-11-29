@@ -16,4 +16,3 @@
       // lib.mapAttrs' (n: p: lib.nameValuePair "pkg-${n}" p) (removeAttrs self'.packages excludePackages);
   };
 }
-

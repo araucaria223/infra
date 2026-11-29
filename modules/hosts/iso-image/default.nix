@@ -27,7 +27,7 @@
         i18n.defaultLocale = "en_GB.UTF-8";
 
         boot.kernelPackages = pkgs.linuxPackages_latest;
-	boot.supportedFilesystems.zfs = lib.mkForce false;
+        boot.supportedFilesystems.zfs = lib.mkForce false;
 
         system.stateVersion = "26.05";
 
