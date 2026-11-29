@@ -1,6 +1,4 @@
 {moduleWithSystem, ...}: {
-  flake-file.inputs.plymouth-themes.url = "github:DanielTallon/nix-packages";
-
   flake.modules.nixos.plymouth = moduleWithSystem ({inputs', ...}: {...}: {
     boot = {
       plymouth = {

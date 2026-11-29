@@ -9,11 +9,6 @@
     paletteNoHash = builtins.mapAttrs (_: v: stripHash v) palette;
   };
 in {
-  flake-file.inputs.basix = {
-    url = "github:notashelf/basix";
-    inputs.nixpkgs.follows = "nixpkgs";
-  };
-
   flake.theme = mkTheme "everforest";
   flake.library.library = {
     inherit mkTheme;

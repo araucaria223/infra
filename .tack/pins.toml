@@ -1,0 +1,72 @@
+# tack pins
+# edit by hand or with tack add / rm / alias
+# nix reads pins.lock.json
+# this file drives tack update
+
+# shorturl schemes
+# scheme rest expands rest into {path}
+[shorturls]
+gh = "github:{path}"
+
+# all_follow maps input names at every depth to the top-level pin they follow
+# opt out per-input with exclude_follow, scope with flake: or tack:
+[all_follow]
+nixpkgs = ["nixpkgs-lib", "nixpkgs"]
+
+# recursively omit selected upstream inputs from every top-level pin
+[omit_inputs]
+names = ["flake-compat"]
+
+# signers name the public keys pins can require, as an ssh key line, an
+# armored pgp key, a file under .tack holding either, or an array of those.
+# `tack signer add <name> --github <user>` fills one in from GitHub
+[signers]
+# alice = "ssh-ed25519 AAAA..."
+
+# default fetch_mode for fetch pins ("eval" or "build")
+# [tack]
+# fetch_mode = "build"
+# type = "fetch"
+
+[inputs]
+
+[inputs.nixpkgs]
+url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
+
+[inputs.flake-parts]
+url = "gh:hercules-ci/flake-parts"
+
+[inputs.import-tree]
+url = "gh:denful/import-tree"
+
+[inputs.wrapper-modules]
+url = "gh:nix-community/nix-wrapper-modules"
+
+[inputs.disko]
+url = "gh:nix-community/disko"
+
+[inputs.nixos-hardware]
+url = "gh:nixos/nixos-hardware"
+
+[inputs.preservation]
+url = "gh:nix-community/preservation"
+
+[inputs.nix-index-database]
+url = "gh:Mic92/nix-index-database"
+
+[inputs.basix]
+url = "gh:notashelf/basix"
+
+[inputs.treefmt-nix]
+url = "gh:numtide/treefmt-nix"
+
+[inputs.firefox-addons]
+url = "gitlab:rycee/nur-expressions"
+dir = "pkgs/firefox-addons"
+
+[inputs.nix-cachyos-kernel]
+url = "gh:xddxdd/nix-cachyos-kernel/release"
+exclude_follow = ["nixpkgs"]
+
+[inputs.plymouth-themes]
+url = "gh:DanielTallon/nix-packages"

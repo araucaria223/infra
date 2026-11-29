@@ -1,6 +1,4 @@
 {moduleWithSystem, ...}: {
-  flake-file.inputs.nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
-
   flake.modules.nixos.kernel = moduleWithSystem ({inputs', ...}: {...}: {
     nix.settings = {
       substituters = ["https://cache.lantian.pub/lantian"];
