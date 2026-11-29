@@ -14,7 +14,6 @@
       self.modules.nixos.ssh
       self.modules.nixos.run0
       inputs.nix-index-database.nixosModules.nix-index
-      self.modules.nixos.determinate
     ];
 
     programs.nix-index-database.comma.enable = true;
