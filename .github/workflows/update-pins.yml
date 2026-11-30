@@ -12,13 +12,13 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: nixbuild/nix-quick-install-action@v30
+      - uses: actions/checkout@v6
+      - uses: nixbuild/nix-quick-install-action@v35
       - name: Update pins
         run: nix-shell --run 'tack update'      # NOT freeze
         env:
           GITHUB_TOKEN: ${{ github.token }}     # avoids API rate limits, if tack reads it
-      - uses: peter-evans/create-pull-request@v7
+      - uses: peter-evans/create-pull-request@v8
         id: pr
         with:
           branch: update-pins
