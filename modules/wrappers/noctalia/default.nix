@@ -1,5 +1,9 @@
-{self, ...}: {
-  flake.wrappers.noctalia = {config, wlib, ...}: {
+{
+  flake.wrappers.noctalia = {
+    config,
+    wlib,
+    ...
+  }: {
     imports = [wlib.wrapperModules.noctalia];
 
     settings = {

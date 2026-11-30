@@ -1,12 +1,10 @@
 {moduleWithSystem, ...}: {
-  flake-file.inputs.plymouth-themes.url = "github:DanielTallon/nix-packages";
-
-  flake.modules.nixos.plymouth = moduleWithSystem({inputs', ...}: {...}: {
+  flake.modules.nixos.plymouth = moduleWithSystem ({inputs', ...}: {...}: {
     boot = {
       plymouth = {
         enable = true;
-	theme = "nixos-chase";
-	themePackages = [inputs'.plymouth-themes.packages.plymouth-nixos-chase];
+        theme = "nixos-chase";
+        themePackages = [inputs'.plymouth-themes.packages.plymouth-nixos-chase];
       };
 
       consoleLogLevel = 0;

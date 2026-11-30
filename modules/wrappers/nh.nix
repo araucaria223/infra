@@ -2,6 +2,9 @@
   flake.wrappers.nh = {wlib, ...}: {
     imports = [wlib.wrapperModules.nh];
 
-    flake = "~/Projects/infra";
+    env = {
+      NH_FILE = "/home/araucaria/Projects/infra/default.nix";
+      NH_ATTRP = "nixosConfigurations.lookfar";
+    };
   };
 }

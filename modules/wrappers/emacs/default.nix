@@ -12,7 +12,6 @@
       with epkgs.melpaPackages; [
         evil
         doom-themes
-        which-key
         vterm
         nix-mode
       ];
@@ -21,7 +20,6 @@
     configFile = ''
       (require 'evil)
       (require  'nix-mode)
-      (require 'which-key)
       (require 'vterm)
 
       (evil-mode 1)

@@ -1,14 +1,11 @@
 {inputs, ...}: {
-  flake-file.inputs.treefmt-nix = {
-    url = "github:numtide/treefmt-nix";
-    inputs.nixpkgs.follows = "nixpkgs";
-  };
-
   imports = [
     inputs.treefmt-nix.flakeModule
   ];
 
   perSystem.treefmt = {
+    projectRootFile = ".tack/pins.toml";
+
     programs = {
       alejandra.enable = true;
       nixf-diagnose = {
@@ -23,18 +20,12 @@
       };
     };
 
-    settings.formatter = {
-      alejandra = {
-        priority = 2;
-        excludes = ["flake.nix"];
-      };
-      nixf-diagnose = {
-        priority = 1;
-        excludes = ["flake.nix"];
-      };
-      deadnix = {
-        priority = 0;
-        excludes = ["flake.nix"];
+    settings = {
+      global.excludes = [".tack/*"];
+      formatter = {
+        alejandra.priority = 2;
+        nixf-diagnose.priority = 1;
+        deadnix.priority = 0;
       };
     };
   };
