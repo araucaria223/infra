@@ -13,34 +13,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+
       - uses: nixbuild/nix-quick-install-action@v35
         with:
           nix_conf: |
-            experimental-features = nix-command   # + fetch-tree if needed
+            experimental-features = nix-command
             extra-substituters = https://cache.lantian.pub/lantian
             extra-trusted-public-keys = lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ=
+
       - uses: nixbuild/nixbuild-action@v27
         with:
           nixbuild_token: ${{ secrets.NIXBUILD_TOKEN }}
-
-      - name: Seed CachyOS kernel into nixbuild
-        run: |
-          mapfile -t paths < <(nix-instantiate --eval --strict --json -E '
-            let k = (import ./default.nix).nixosConfigurations.lookfar.config.boot.kernelPackages.kernel;
-            in map (o: k.${o}.outPath) k.outputs' | jq -r '.[]')
-          {
-            # Realising output paths only substitutes, never builds:
-            # the kernel comes from lantian, its deps from cache.nixos.org
-            nix-store --realise "${paths[@]}" > /dev/null &&
-            # nixbuild substitutes what it can (bash, glibc...) and receives only the rest
-            nix copy --substitute-on-destination \
-                     --to ssh-ng://eu.nixbuild.net "${paths[@]}"
-          } || echo "::warning::kernel not seeded; nixbuild will compile it"
+          settings: |
+            substituters = https://cache.lantian.pub/lantian https://cache.nixos.org
+            trusted-public-keys = lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ= cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
 
       - name: Build all checks on nixbuild.net
         run: |
-          mapfile -t attrs < <(nix-instantiate --eval --strict --json \
-            -E 'builtins.attrNames (import ./ci.nix)' | jq -r '.[]')
-          nix build --eval-store auto --store ssh-ng://eu.nixbuild.net \
-            -f ./ci.nix "${attrs[@]}" --keep-going --no-link --print-build-logs
-
+          nix build --eval-store auto --store ssh-ng://nixbuild \
+            -f ./ci-actions.nix all \
+            --keep-going --no-link --print-build-logs

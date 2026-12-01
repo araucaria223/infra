@@ -14,6 +14,14 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: nixbuild/nix-quick-install-action@v35
+
+      - name: Point <nixpkgs> at the pinned nixpkgs
+        run: |
+          nixpkgs=$(nix-instantiate --eval --json -E '
+            let t = import ./.tack; p = if builtins.isFunction t then t {} else t;
+            in toString p.nixpkgs.outPath' | jq -r .)
+          echo "NIX_PATH=nixpkgs=$nixpkgs" >> "$GITHUB_ENV"
+
       - name: Update pins
         run: nix-shell --run 'tack update'      # NOT freeze
         env:
