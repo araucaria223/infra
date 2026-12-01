@@ -36,9 +36,9 @@
     "type": "gitlab",
     "owner": "rycee",
     "repo": "nur-expressions",
-    "rev": "27f0728ef325c41a7461534478bf933ba023a079",
-    "narHash": "sha256-c7B0X0k8Jo61Ou+sVjozOwnGEJqJ/wm3KYYutEFR5QI=",
-    "lastModified": 1796011358
+    "rev": "3f35144cae2cc6ace66e64ac744e1adf772830d8",
+    "narHash": "sha256-dB2a/4lwJwSTZvejQ9W1/yveaEw9J9MNJbDEKVpIjG0=",
+    "lastModified": 1796097778
   },
   "flake-parts": {
     "type": "github",
@@ -96,9 +96,9 @@
     "type": "github",
     "owner": "DanielTallon",
     "repo": "nix-packages",
-    "rev": "e927c3f8a5538e13b60f11403969bea737f4b848",
-    "narHash": "sha256-vVAvF9YuyJ65HOKq7SVskTh7zYbZyg95KLLhAlKfj2A=",
-    "lastModified": 1795879362,
+    "rev": "290d6855e6bf11aa06e58e7104ebe451ca9f39ee",
+    "narHash": "sha256-EpxtFH0SQejjl+0B/kvbINzRsYwgsXO1VwDkl4eSv3k=",
+    "lastModified": 1796113192,
     "public": true
   },
   "preservation": {
