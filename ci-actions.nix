@@ -2,8 +2,7 @@ let
   config = import ./default.nix;
   checks = config.checks.x86_64-linux;
   kernel = config.nixosConfigurations.lookfar.config.boot.kernelPackages.kernel;
-in
-{
+in {
   # `nix build -f ./ci-actions.nix all` builds every check.
   # nix-build/nix build -f have always accepted a list of derivations
   # as an attribute value; this is the standard "release file" pattern.
